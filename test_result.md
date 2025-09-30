@@ -232,16 +232,18 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Homepage Loading"
     - "Movie Data Display"
-    - "Hero Section Functionality"
-    - "Movie Cards Interaction"
+    - "Movie Modal Functionality" 
+    - "Search Functionality"
+  stuck_tasks:
+    - "Movie Data Display"
     - "Movie Modal Functionality"
     - "Search Functionality"
-  stuck_tasks: []
   test_all: true
   test_priority: "high_first"
 
 agent_communication:
     -agent: "testing"
     -message: "Starting comprehensive testing of Netflix clone application. Will test all key features including homepage loading, TMDB integration, hero section, movie interactions, modal functionality, search, and mobile responsiveness."
+    -agent: "testing"
+    -message: "TESTING COMPLETED - CRITICAL ISSUES FOUND: 1) TMDB API requests failing with net::ERR_ABORTED - all external API calls blocked, 2) Movie modal not opening when clicking buttons, 3) Search functionality not accessible. Homepage layout, hero section, navigation, and mobile responsiveness are working correctly. The app has good UI structure but core functionality is broken due to API access issues."
