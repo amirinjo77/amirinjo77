@@ -47,17 +47,24 @@ const Header = ({ onSearch, onMenuToggle }) => {
           {/* Search */}
           <div className="flex items-center">
             {searchOpen ? (
-              <form onSubmit={handleSearch} className="flex items-center">
+              <form onSubmit={handleSearch} className="flex items-center bg-black/80 border border-gray-700 rounded-md px-3 py-1">
                 <Input
                   type="text"
                   placeholder="Search..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-black/80 border-gray-700 text-white placeholder-gray-400 w-64"
+                  className="bg-transparent border-none text-white placeholder-gray-400 w-64 focus:ring-0 focus:outline-none"
                   autoFocus
                 />
-                <button type="submit" className="ml-2 text-white">
+                <button type="submit" className="ml-2 text-white hover:text-gray-300">
                   <Search size={20} />
+                </button>
+                <button 
+                  type="button" 
+                  onClick={() => setSearchOpen(false)}
+                  className="ml-2 text-gray-400 hover:text-white"
+                >
+                  ×
                 </button>
               </form>
             ) : (
