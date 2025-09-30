@@ -19,42 +19,42 @@ const makeApiCall = async (url) => {
 export const tmdbApi = {
   // Get trending movies
   getTrending: async () => {
-    const response = await makeApiCall(`${BASE_URL}/trending/movie/week?api_key=${getApiKey()}`);
+    const response = await makeApiCall(`${API_BASE}/tmdb/trending`);
     const data = await response.json();
     return data.results;
   },
 
   // Get popular movies
   getPopular: async () => {
-    const response = await makeApiCall(`${BASE_URL}/movie/popular?api_key=${getApiKey()}`);
+    const response = await makeApiCall(`${API_BASE}/tmdb/popular`);
     const data = await response.json();
     return data.results;
   },
 
   // Get top rated movies
   getTopRated: async () => {
-    const response = await makeApiCall(`${BASE_URL}/movie/top_rated?api_key=${getApiKey()}`);
+    const response = await makeApiCall(`${API_BASE}/tmdb/top-rated`);
     const data = await response.json();
     return data.results;
   },
 
   // Get popular TV shows
   getPopularTv: async () => {
-    const response = await makeApiCall(`${BASE_URL}/tv/popular?api_key=${getApiKey()}`);
+    const response = await makeApiCall(`${API_BASE}/tmdb/tv/popular`);
     const data = await response.json();
     return data.results;
   },
 
   // Get movie/TV details with videos
   getDetails: async (id, type = 'movie') => {
-    const response = await makeApiCall(`${BASE_URL}/${type}/${id}?api_key=${getApiKey()}&append_to_response=videos,credits`);
+    const response = await makeApiCall(`${API_BASE}/tmdb/details/${type}/${id}`);
     const data = await response.json();
     return data;
   },
 
   // Search movies and TV shows
   search: async (query) => {
-    const response = await makeApiCall(`${BASE_URL}/search/multi?api_key=${getApiKey()}&query=${encodeURIComponent(query)}`);
+    const response = await makeApiCall(`${API_BASE}/tmdb/search?q=${encodeURIComponent(query)}`);
     const data = await response.json();
     return data.results;
   },
