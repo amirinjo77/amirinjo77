@@ -1,30 +1,13 @@
-const TMDB_API_KEYS = [
-  'c8dea14dc917687ac631a52620e4f7ad',
-  '3cb41ecea3bf606c56552db3d17adefd'
-];
-
-let currentKeyIndex = 0;
-
-const getApiKey = () => {
-  return TMDB_API_KEYS[currentKeyIndex];
-};
-
-const switchApiKey = () => {
-  currentKeyIndex = (currentKeyIndex + 1) % TMDB_API_KEYS.length;
-  console.log('Switched to API key index:', currentKeyIndex);
-};
-
-const BASE_URL = 'https://api.themoviedb.org/3';
+// Use backend proxy for TMDB API calls
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API_BASE = `${BACKEND_URL}/api`;
 const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
 
 const makeApiCall = async (url) => {
   try {
     const response = await fetch(url);
-    if (response.status === 429) {
-      // Rate limit reached, switch API key
-      switchApiKey();
-      const newUrl = url.replace(/api_key=[\w]+/, `api_key=${getApiKey()}`);
-      return await fetch(newUrl);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
     }
     return response;
   } catch (error) {
