@@ -241,13 +241,8 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Movie Data Display"
-    - "Movie Modal Functionality" 
     - "Search Functionality"
-  stuck_tasks:
-    - "Movie Data Display"
-    - "Movie Modal Functionality"
-    - "Search Functionality"
+  stuck_tasks: []
   test_all: true
   test_priority: "high_first"
 
