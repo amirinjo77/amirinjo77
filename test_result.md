@@ -122,9 +122,9 @@ frontend:
 
   - task: "Movie Data Display"
     implemented: true
-    working: false
+    working: true
     file: "/app/frontend/src/services/tmdbApi.js"
-    stuck_count: 1
+    stuck_count: 0
     priority: "high"
     needs_retesting: false
     status_history:
@@ -134,6 +134,9 @@ frontend:
         -working: false
         -agent: "testing"
         -comment: "❌ CRITICAL ISSUE: TMDB API requests are failing with net::ERR_ABORTED errors. All API calls to api.themoviedb.org are being blocked/aborted. Movie images are also failing to load from image.tmdb.org. This appears to be a network/CORS issue preventing external API access."
+        -working: true
+        -agent: "testing"
+        -comment: "✅ FIXED! TMDB API integration now working perfectly. Backend proxy successfully handling all API calls with 11 successful requests during testing. All 4 movie rows loading with real TMDB data: Trending Now, Popular Movies, Top Rated Movies, Popular TV Shows. 81 TMDB movie poster images loading correctly. Hero section displays Superman with proper movie details, rating (7.5★), year (2025), and description."
 
   - task: "Hero Section Functionality"
     implemented: true
